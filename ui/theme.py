@@ -1,91 +1,129 @@
+"""Responsive visual theme and motion design for Karachi Roshni Guide."""
 import streamlit as st
-
-THEME_CSS = """
-<style>
-  @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes gentlePulse {
-    0%, 100% { transform: scale(1); opacity: 0.92; }
-    50%      { transform: scale(1.06); opacity: 1; }
-  }
-
-  .stApp {
-    background: linear-gradient(180deg, #F4F7FA 0%, #EEF3F7 100%);
-    color: #16242B;
-  }
-  .roshni-card {
-    background: #FFFFFF;
-    border: 1px solid #DCE5EC;
-    border-radius: 16px;
-    padding: 1.25rem 1.4rem;
-    box-shadow: 0 8px 24px rgba(15, 76, 92, 0.06);
-    animation: fadeSlideUp 0.45s ease-out both;
-    margin-bottom: 1rem;
-  }
-  .roshni-badge {
-    display: inline-block;
-    background: #E6F2F4;
-    color: #0F4C5C;
-    font-weight: 600;
-    font-size: 0.82rem;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    margin-bottom: 0.5rem;
-  }
-  .roshni-amber {
-    background: #FEF3C7;
-    color: #92400E;
-  }
-  .pulse-dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #D97706;
-    margin-right: 8px;
-    animation: gentlePulse 2.2s ease-in-out infinite;
-  }
-  .stButton > button {
-    border-radius: 10px;
-    font-weight: 600;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .stButton > button:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(15, 76, 92, 0.14);
-  }
-</style>
-"""
 
 
 def apply_theme() -> None:
-    """Applies the daylight palette and entrance animations."""
-    st.markdown(THEME_CSS, unsafe_allow_html=True)
-
-
-def render_hero(as_of_date: str) -> None:
-    """Renders the calm, expert-guided header card."""
     st.markdown(
-        f"""
-        <div class="roshni-card">
-          <div class="roshni-badge"><span class="pulse-dot"></span>Karachi Energy Guide • Tariff Config: {as_of_date}</div>
-          <h2 style="margin:0 0 0.35rem 0; color:#0F4C5C;">Calm clarity for your electricity bill</h2>
-          <p style="margin:0; color:#475569; line-height:1.55;">
-            Answer 4 quick questions—including your utility check, solar approval era, and load details—to
-            spot slab edges, net-billing trade-offs, MDI floors, and power-factor penalties.
-          </p>
-        </div>
+        """
+        <style>
+        :root {
+          --ink: #17383b; --muted: #667d7e; --teal: #147d78;
+          --mint: #e5f5ef; --cream: #fff5df; --line: rgba(28,91,85,.13);
+        }
+        .stApp {
+          background:
+            radial-gradient(ellipse at 10% 2%, rgba(255,237,197,.92), transparent 32%),
+            radial-gradient(ellipse at 95% 14%, rgba(193,235,222,.82), transparent 34%),
+            linear-gradient(145deg,#f8fcfa 0%,#eef7f5 52%,#f8fbff 100%);
+          color: var(--ink); min-height: 100vh;
+        }
+        [data-testid="stHeader"] { background: transparent; }
+        .block-container { max-width: 760px; padding: 1.35rem 1.25rem 3rem; }
+        h1,h2,h3 { color:var(--ink); letter-spacing:-.035em; }
+        .brand-row { display:flex; align-items:center; gap:.8rem; margin:.25rem 0 2rem; }
+        .brand-mark {
+          width:46px;height:46px;border-radius:16px;display:flex;align-items:center;
+          justify-content:center;background:linear-gradient(145deg,#fff0c9,#d8f1e7);
+          color:#147d78;font-size:1.65rem;box-shadow:0 8px 22px rgba(30,100,86,.1);
+          animation: sunFloat 4s ease-in-out infinite;
+        }
+        .brand-name {font-size:1.02rem;font-weight:800;color:var(--ink);}
+        .brand-subtitle {font-size:.78rem;color:var(--muted);}
+        .brand-spacer {flex:1;}
+        .brand-tag,.roshni-badge {
+          display:inline-flex;align-items:center;border-radius:999px;padding:.35rem .7rem;
+          background:#e5f5ef;color:#17665f;font-size:.68rem;font-weight:800;letter-spacing:.07em;
+        }
+        .progress-meta {display:flex;justify-content:space-between;color:#6d8584;
+          font-size:.68rem;font-weight:800;letter-spacing:.12em;margin-bottom:.55rem;}
+        .progress-track {height:7px;border-radius:99px;background:rgba(31,100,91,.10);
+          overflow:hidden;margin-bottom:2rem;}
+        .progress-fill {height:100%;border-radius:99px;background:linear-gradient(90deg,#78c7a8,#16827a);
+          box-shadow:0 0 15px rgba(20,125,120,.25);transition:width .55s cubic-bezier(.2,.8,.2,1);}
+        .question-panel {min-height:175px;animation:questionIn .5s cubic-bezier(.2,.8,.2,1) both;}
+        .question-number {color:#168078;font-size:.7rem;font-weight:850;letter-spacing:.13em;margin-bottom:.65rem;}
+        .question-panel h1 {font-size:clamp(1.75rem,5vw,2.65rem);line-height:1.12;margin:.1rem 0 .8rem;}
+        .question-panel p {font-size:1rem;line-height:1.55;color:var(--muted);max-width:570px;}
+        .answer-panel {padding:1.2rem 1.25rem;border:1px solid var(--line);border-radius:22px;
+          background:rgba(255,255,255,.78);box-shadow:0 12px 32px rgba(25,80,76,.055);
+          animation:answerIn .6s ease both;}
+        .answer-panel [data-testid="stRadio"] > label,
+        .answer-panel [data-testid="stNumberInput"] > label,
+        .answer-panel [data-testid="stDateInput"] > label,
+        .answer-panel [data-testid="stSlider"] > label {font-weight:700;color:var(--ink);}
+        .answer-panel [data-testid="stRadio"] div[role="radiogroup"] {gap:.55rem;}
+        .answer-panel [data-testid="stRadio"] label[data-testid="stWidgetLabel"] {display:none;}
+        .answer-panel [data-testid="stRadio"] div[role="radiogroup"] label {
+          border:1px solid rgba(31,100,91,.14);border-radius:14px;padding:.75rem .9rem;
+          background:rgba(250,253,251,.9);transition:all .2s ease;
+        }
+        .answer-panel [data-testid="stRadio"] div[role="radiogroup"] label:hover {
+          border-color:#70b9a6;transform:translateY(-1px);background:#f1faf6;
+        }
+        .range-value {font-size:1.35rem;font-weight:800;color:#147d78;text-align:center;margin-top:.5rem;}
+        .range-value span {font-size:.8rem;font-weight:600;color:var(--muted);}
+        .wizard-controls {margin-top:1.15rem;animation:fadeIn .7s ease both;}
+        div.stButton > button, div.stDownloadButton > button {
+          border-radius:14px;min-height:2.9rem;font-weight:750;
+          border:1px solid rgba(20,125,120,.18);transition:transform .18s ease,box-shadow .18s ease;
+        }
+        div.stButton > button:hover, div.stDownloadButton > button:hover {
+          transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,125,120,.12);
+        }
+        div.stButton > button[kind="primary"] {background:linear-gradient(100deg,#147d78,#219789);color:white;border:0;}
+        .privacy-note {text-align:center;color:#78908d;font-size:.75rem;margin:1.35rem 0 2rem;}
+        .roshni-card {padding:1.2rem 1.3rem;border:1px solid var(--line);border-radius:20px;
+          background:rgba(255,255,255,.82);box-shadow:0 10px 28px rgba(28,76,74,.06);margin:.65rem 0 1rem;}
+        .result-card {animation:answerIn .6s ease both;}
+        .result-card h2 {font-size:1.55rem;margin:.8rem 0 .4rem;}
+        .summary-card {line-height:1.75;white-space:normal;}
+        .result-kicker {color:#168078;font-size:.7rem;font-weight:850;letter-spacing:.13em;margin:1rem 0;}
+        .roshni-muted {color:var(--muted);font-size:.93rem;line-height:1.6;}
+        .bottom-actions {margin-top:1rem;}
+        .roshni-footer {border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem;
+          color:var(--muted);font-size:.78rem;line-height:1.55;}
+        [data-testid="stMetric"] {background:rgba(255,255,255,.72);border:1px solid var(--line);
+          padding:.8rem;border-radius:15px;}
+        @keyframes questionIn {from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+        @keyframes answerIn {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeIn {from{opacity:0}to{opacity:1}}
+        @keyframes sunFloat {0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+        @media (max-width:600px) {
+          .block-container {padding:.85rem .85rem 2rem;}
+          .brand-row {margin-bottom:1.5rem;gap:.6rem;}
+          .brand-mark {width:40px;height:40px;border-radius:13px;}
+          .brand-name {font-size:.92rem;}
+          .brand-subtitle {font-size:.69rem;}
+          .brand-tag {font-size:.58rem;padding:.3rem .5rem;}
+          .question-panel {min-height:155px;}
+          .question-panel h1 {font-size:1.8rem;}
+          .question-panel p {font-size:.91rem;}
+          .answer-panel {padding:.85rem;border-radius:17px;}
+          .answer-panel [data-testid="stRadio"] div[role="radiogroup"] label {padding:.7rem;}
+          [data-testid="stHorizontalBlock"] {gap:.5rem;}
+          [data-testid="stMetric"] {padding:.55rem;border-radius:12px;}
+          [data-testid="stMetricValue"] {font-size:1.05rem;}
+          .roshni-card {padding:1rem;border-radius:16px;}
+        }
+        @media (prefers-reduced-motion: reduce) {
+          *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important;}
+        }
+        </style>
         """,
         unsafe_allow_html=True,
     )
 
 
-def render_disclaimer(as_of_date: str) -> None:
-    """Displays advisory boundaries and safety guidance."""
-    st.caption(
-        f"Advisory estimate only (config as of {as_of_date}): K-Electric SROs, FCA/QTA, ToU windows, "
-        "and MDI/PF rules can change. Verify final charges on your printed bill and consult a licensed "
-        "electrician before modifying wiring or switchgear."
+def render_footer() -> None:
+    st.markdown(
+        """
+        <div class="roshni-footer">
+          <strong>A friendly reminder:</strong> Karachi Roshni Guide is an educational
+          estimator, not a K-Electric service, official tariff notification, legal opinion
+          or substitute for your actual bill. Tariffs, taxes, eligibility and solar
+          settlement rules can change. Confirm important decisions with your utility
+          and a qualified professional.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
