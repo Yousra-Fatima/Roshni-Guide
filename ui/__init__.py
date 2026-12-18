@@ -1,1 +1,2 @@
-"""Theme and visual styling helpers."""
+"""User interface helpers for Karachi Roshni Guide."""
+
